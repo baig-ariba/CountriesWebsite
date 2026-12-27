@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="./dist/main.js"></script>
+    <title>Countries of the World</title>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="./images/earth.jpg" alt="earth" width="30" height="30" />
+            <h1>COUNTRIES OF THE WORLD</h1>
+        </div>
+        <div>
+            <button class="lightMode" aria-label="Toggle color theme">🌞 Light Mode</button>
+        </div>
+    </header>
+
+    <main>
+        <nav aria-label="Country search and continent filters">
+            <div class="nav-controls">
+                <input type="text" id="searchByName" placeholder="🔍 Search for a country..." aria-label="Search for a country" />
+                <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="navLinks"> Continents ▾ </button>
+            </div>
+            <ul id="navLinks" class="nav-links">
+                <li><a href="#">AFRICA</a></li>
+                <li><a href="#">AMERICA</a></li>
+                <li><a href="#">ASIA</a></li>
+                <li><a href="#">EUROPE</a></li>
+                <li><a href="#">OCEANIA</a></li>
+            </ul>
+        </nav>
+
+        <div id="mapWrapper" class="map-wrapper">
+            <svg id="map" viewBox="0 0 1000 500" preserveAspectRatio="none"></svg>
+            <div id="mapTooltip" class="map-tooltip" role="tooltip"></div>
+
+            <!-- Zoom Controls -->
+            <div class="map-controls" role="group" aria-label="Map zoom controls">
+                <button id="zoomInBtn" type="button" aria-label="Zoom in">+</button>
+                <button id="zoomOutBtn" type="button" aria-label="Zoom out">−</button>
+                <button id="resetZoomBtn" type="button" aria-label="Reset map view">⟲</button>
+            </div>
+
+            <!-- Country Info Card -->
+            <aside id="infoCard" class="info-card" aria-live="polite">
+                <button id="closeBtn" aria-label="Close">✕</button>
+                <div id="cardContent"></div>
+            </aside>
+        </div>
+
+        <section id="countryDetailView" class="country-detail-view" hidden aria-live="polite">
+            <div class="detail-top-bar">
+                <button id="backToMapBtn" type="button" class="back-btn">← Back to Map</button>
+            </div>
+            <div id="fullCountryContent" class="full-country-content"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <ul class="footer-links">
+                <li><a href="#contact">&copy; Ariba Baig</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+
+</html>
